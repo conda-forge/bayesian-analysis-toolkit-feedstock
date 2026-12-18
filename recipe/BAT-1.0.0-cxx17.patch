@@ -1,0 +1,27 @@
+From 095706f48ad81005c4fe38756437f1ecf5bab2ec Mon Sep 17 00:00:00 2001
+From: Luigi Pertoldi <luigi.pertoldi@hotmail.it>
+Date: Wed, 18 Sep 2019 09:06:46 +0200
+Subject: [PATCH] Fix compilation with C++17 (Clang)
+
+---
+ src/BCAux.cxx | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/src/BCAux.cxx b/src/BCAux.cxx
+index f677c36b..e559a60d 100644
+--- a/src/BCAux.cxx
++++ b/src/BCAux.cxx
+@@ -111,7 +111,12 @@ void BCAux::MakeFinite(double& xmin, double& xmax)
+ std::string BCAux::SafeName(const std::string& name)
+ {
+     std::string res(name);
+-    res.erase(std::remove_if(res.begin(), res.end(), std::not1(std::ptr_fun(BCAux::AllowedCharacter))), res.end());
++    for (std::string::iterator it = res.begin(); it != res.end(); ) {
++        if (!BCAux::AllowedCharacter(*it))
++            res.erase(it);
++        else
++            it++;
++    }
+     return res;
+ }
+ 

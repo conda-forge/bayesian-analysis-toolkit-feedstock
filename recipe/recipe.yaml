@@ -9,10 +9,13 @@ source:
   url: https://github.com/bat/bat/releases/download/v${{ version }}/BAT-${{ version }}.tar.gz
   sha256: 620e8069d85f18f8504137823621cbb578fa5b159e3074f0f2379ac295dd1482
   patches:
-    - BAT-0.9.4.1-cxx17.patch
-    - BAT-0.9.4.1-dict.patch
-    - BAT-0.9.4.1-root624.patch
-    - BAT-0.9.4.1-rootcling-flags.patch
+    # Don't pass the compiler's CXXFLAGS to rootcling, which rejects flags such as -march
+    - BAT-1.0.0-rootcling-flags.patch
+    # Backport of https://github.com/bat/bat/commit/095706f48ad81005c4fe38756437f1ecf5bab2ec
+    # std::ptr_fun and std::not1 were removed in C++17
+    - BAT-1.0.0-cxx17.patch
+    # ROOT no longer includes Math/Util.h transitively, which provides ROOT::Math::Util::ToString
+    - BAT-1.0.0-math-util.patch
 
 build:
   number: 0

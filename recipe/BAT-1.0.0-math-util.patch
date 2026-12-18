@@ -1,0 +1,10 @@
+--- a/src/BCIntegrate.cxx
++++ b/src/BCIntegrate.cxx
+@@ -16,6 +16,7 @@
+ #include "BCMath.h"
+ #include "BCParameter.h"
+ 
++#include <Math/Util.h>
+ #include <TDecompChol.h>
+ #include <TH1.h>
+ #include <TH2.h>
