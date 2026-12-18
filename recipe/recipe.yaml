@@ -1,5 +1,5 @@
 context:
-  version: "0.9.4.1"
+  version: "1.0.0"
 
 package:
   name: bayesian-analysis-toolkit
@@ -7,15 +7,18 @@ package:
 
 source:
   url: https://github.com/bat/bat/releases/download/v${{ version }}/BAT-${{ version }}.tar.gz
-  sha256: d46c6f834cb5888bbf4db393887190380132fa48816e0804f79c4a3cc344ef87
+  sha256: 620e8069d85f18f8504137823621cbb578fa5b159e3074f0f2379ac295dd1482
   patches:
-    - BAT-0.9.4.1-cxx17.patch
-    - BAT-0.9.4.1-dict.patch
-    - BAT-0.9.4.1-root624.patch
-    - BAT-0.9.4.1-rootcling-flags.patch
+    # Don't pass the compiler's CXXFLAGS to rootcling, which rejects flags such as -march
+    - BAT-1.0.0-rootcling-flags.patch
+    # Backport of https://github.com/bat/bat/commit/095706f48ad81005c4fe38756437f1ecf5bab2ec
+    # std::ptr_fun and std::not1 were removed in C++17
+    - BAT-1.0.0-cxx17.patch
+    # ROOT no longer includes Math/Util.h transitively, which provides ROOT::Math::Util::ToString
+    - BAT-1.0.0-math-util.patch
 
 build:
-  number: 6
+  number: 0
   skip:
     - win
   script:
@@ -52,22 +55,27 @@ tests:
         - BAT
         - BATmodels
         - BATmtf
-        - BATmvc
       include:
         - BAT/BCModel.h
         - BAT/BCLog.h
         - BAT/BCAux.h
+        - BAT/BCCauchyPrior.h
+        - BAT/BCConstantPrior.h
         - BAT/BCDataPoint.h
         - BAT/BCDataSet.h
         - BAT/BCEfficiencyFitter.h
+        - BAT/BCEmptyModel.h
         - BAT/BCEngineMCMC.h
         - BAT/BCFitter.h
-        - BAT/BCGoFTest.h
+        - BAT/BCGaussianPrior.h
         - BAT/BCGraphFitter.h
         - BAT/BCH1D.h
         - BAT/BCH2D.h
+        - BAT/BCHistogramBase.h
         - BAT/BCHistogramFitter.h
         - BAT/BCIntegrate.h
+        - BAT/BCMath.h
+        - BAT/BCModelManager.h
         - BAT/BCMTF.h
         - BAT/BCMTFAnalysisFacility.h
         - BAT/BCMTFChannel.h
@@ -76,19 +84,18 @@ tests:
         - BAT/BCMTFSystematic.h
         - BAT/BCMTFSystematicVariation.h
         - BAT/BCMTFTemplate.h
-        - BAT/BCMVCDataModel.h
-        - BAT/BCMVCMeasurement.h
-        - BAT/BCMVCObservable.h
-        - BAT/BCMVCPhysicsModel.h
-        - BAT/BCMVCUncertainty.h
-        - BAT/BCMVCombination.h
-        - BAT/BCMath.h
-        - BAT/BCModelManager.h
-        - BAT/BCModelOutput.h
+        - BAT/BCObservable.h
         - BAT/BCParameter.h
         - BAT/BCParameterSet.h
-        - BAT/BCSummaryPriorModel.h
-        - BAT/BCSummaryTool.h
+        - BAT/BCPositiveDefinitePrior.h
+        - BAT/BCPrior.h
+        - BAT/BCPriorModel.h
+        - BAT/BCSplitGaussianPrior.h
+        - BAT/BCTF1LogPrior.h
+        - BAT/BCTF1Prior.h
+        - BAT/BCTH1Prior.h
+        - BAT/BCVariable.h
+        - BAT/BCVariableSet.h
       bin:
         - bat-config
         - bat-project
@@ -100,8 +107,6 @@ tests:
         - lib/libBATmodels_rdict.pcm
         - lib/libBATmtf.rootmap
         - lib/libBATmtf_rdict.pcm
-        - lib/libBATmvc.rootmap
-        - lib/libBATmvc_rdict.pcm
         - share/BAT/Main1Template.cxx
         - share/BAT/Main2Template.cxx
         - share/BAT/MakefileTemplate
@@ -113,7 +118,6 @@ tests:
             - lib/libBAT.so
             - lib/libBATmodels.so
             - lib/libBATmtf.so
-            - lib/libBATmvc.so
 
 about:
   homepage: https://bat.github.io/bat/
