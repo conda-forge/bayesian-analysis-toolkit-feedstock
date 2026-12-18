@@ -55,22 +55,27 @@ tests:
         - BAT
         - BATmodels
         - BATmtf
-        - BATmvc
       include:
         - BAT/BCModel.h
         - BAT/BCLog.h
         - BAT/BCAux.h
+        - BAT/BCCauchyPrior.h
+        - BAT/BCConstantPrior.h
         - BAT/BCDataPoint.h
         - BAT/BCDataSet.h
         - BAT/BCEfficiencyFitter.h
+        - BAT/BCEmptyModel.h
         - BAT/BCEngineMCMC.h
         - BAT/BCFitter.h
-        - BAT/BCGoFTest.h
+        - BAT/BCGaussianPrior.h
         - BAT/BCGraphFitter.h
         - BAT/BCH1D.h
         - BAT/BCH2D.h
+        - BAT/BCHistogramBase.h
         - BAT/BCHistogramFitter.h
         - BAT/BCIntegrate.h
+        - BAT/BCMath.h
+        - BAT/BCModelManager.h
         - BAT/BCMTF.h
         - BAT/BCMTFAnalysisFacility.h
         - BAT/BCMTFChannel.h
@@ -79,19 +84,18 @@ tests:
         - BAT/BCMTFSystematic.h
         - BAT/BCMTFSystematicVariation.h
         - BAT/BCMTFTemplate.h
-        - BAT/BCMVCDataModel.h
-        - BAT/BCMVCMeasurement.h
-        - BAT/BCMVCObservable.h
-        - BAT/BCMVCPhysicsModel.h
-        - BAT/BCMVCUncertainty.h
-        - BAT/BCMVCombination.h
-        - BAT/BCMath.h
-        - BAT/BCModelManager.h
-        - BAT/BCModelOutput.h
+        - BAT/BCObservable.h
         - BAT/BCParameter.h
         - BAT/BCParameterSet.h
-        - BAT/BCSummaryPriorModel.h
-        - BAT/BCSummaryTool.h
+        - BAT/BCPositiveDefinitePrior.h
+        - BAT/BCPrior.h
+        - BAT/BCPriorModel.h
+        - BAT/BCSplitGaussianPrior.h
+        - BAT/BCTF1LogPrior.h
+        - BAT/BCTF1Prior.h
+        - BAT/BCTH1Prior.h
+        - BAT/BCVariable.h
+        - BAT/BCVariableSet.h
       bin:
         - bat-config
         - bat-project
@@ -103,8 +107,6 @@ tests:
         - lib/libBATmodels_rdict.pcm
         - lib/libBATmtf.rootmap
         - lib/libBATmtf_rdict.pcm
-        - lib/libBATmvc.rootmap
-        - lib/libBATmvc_rdict.pcm
         - share/BAT/Main1Template.cxx
         - share/BAT/Main2Template.cxx
         - share/BAT/MakefileTemplate
@@ -116,7 +118,6 @@ tests:
             - lib/libBAT.so
             - lib/libBATmodels.so
             - lib/libBATmtf.so
-            - lib/libBATmvc.so
 
 about:
   homepage: https://bat.github.io/bat/
