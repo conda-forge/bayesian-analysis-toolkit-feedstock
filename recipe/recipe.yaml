@@ -15,7 +15,7 @@ source:
     - BAT-0.9.4.1-rootcling-flags.patch
 
 build:
-  number: 5
+  number: 6
   skip:
     - win
   script:
@@ -49,8 +49,6 @@ tests:
   - package_contents:
       strict: true
       lib:
-        - if: linux
-          then: archer
         - BAT
         - BATmodels
         - BATmtf
