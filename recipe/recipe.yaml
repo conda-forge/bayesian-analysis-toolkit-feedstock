@@ -49,8 +49,6 @@ tests:
   - package_contents:
       strict: true
       lib:
-        - if: linux
-          then: archer
         - BAT
         - BATmodels
         - BATmtf
